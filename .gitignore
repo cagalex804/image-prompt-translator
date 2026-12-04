@@ -1,0 +1,7 @@
+/.local/
+/app/lexicon.sqlite3*
+__pycache__/
+*.py[cod]
+.env
+.env.*
+*.key

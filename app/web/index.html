@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>生图翻译器 1.1</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="page">
+    <header class="page-header">
+      <h1>生图翻译器 1.1</h1>
+    </header>
+
+    <div class="workspace">
+      <form class="panel source-panel" id="translate-form" method="post" action="/api/translate" autocomplete="off">
+        <div class="field">
+          <label for="source">中文原文</label>
+          <textarea id="source" name="source" rows="6" maxlength="6000" required placeholder="例如：一个女人翘着二郎腿坐在椅子上"></textarea>
+        </div>
+
+        <div class="field">
+          <div class="label-row">
+            <label for="notes">本次补充</label>
+            <span class="optional">可选</span>
+          </div>
+          <textarea id="notes" name="notes" rows="4" maxlength="4000" aria-describedby="notes-hint" placeholder="例如：她的脚踝搭在对侧大腿上。"></textarea>
+          <p class="field-hint" id="notes-hint">每行可写一条，仅用于本次翻译。</p>
+        </div>
+
+        <div class="translation-style">
+          <label for="translation-style">翻译方式</label>
+          <select id="translation-style" name="style" aria-describedby="style-hint">
+            <option value="faithful" selected>忠实翻译</option>
+            <option value="interpret">理解翻译</option>
+          </select>
+          <p class="field-hint" id="style-hint">保留原文的细节和表达。</p>
+        </div>
+
+        <div class="action-row">
+          <button class="button button-primary" id="translate" type="submit" aria-keyshortcuts="Control+Enter Meta+Enter">翻译</button>
+          <span class="shortcut" aria-hidden="true" id="shortcut"><kbd>Ctrl</kbd> <span>+</span> <kbd>Enter</kbd></span>
+          <button class="button button-secondary" id="translate-with-tags" type="submit">翻译并找标签</button>
+          <p class="action-status" id="translate-status" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+
+      <section class="panel result-panel" aria-labelledby="result-heading">
+        <div class="result-header">
+          <h2 id="result-heading"><label for="result">英文结果</label></h2>
+          <button class="button button-secondary" id="copy" type="button" disabled>复制</button>
+        </div>
+        <textarea id="result" lang="en" dir="ltr" rows="9" readonly spellcheck="false" aria-describedby="result-status" placeholder="英文翻译会显示在这里"></textarea>
+        <p class="result-status" id="result-status" role="status" aria-live="polite"></p>
+        <section class="interpretation" id="interpretation" aria-labelledby="interpretation-heading" hidden>
+          <h3 id="interpretation-heading">理解说明</h3>
+          <ul id="interpretation-notes"></ul>
+        </section>
+        <section class="canvas-result" id="canvas-result" aria-labelledby="canvas-heading" hidden>
+          <h3 id="canvas-heading">画幅</h3>
+          <p id="canvas-value"></p>
+        </section>
+        <section class="tag-results" id="tag-results" aria-label="查到的标签" hidden>
+          <div class="tag-group" id="positive-tags" hidden>
+            <div class="label-row tag-header">
+              <label for="positive-tag-text">正向标签</label>
+              <button class="button button-secondary tag-copy" id="copy-positive" type="button" aria-label="复制正向标签">复制</button>
+            </div>
+            <textarea id="positive-tag-text" lang="en" dir="ltr" rows="2" readonly spellcheck="false"></textarea>
+          </div>
+          <div class="tag-group" id="negative-tags" hidden>
+            <div class="label-row tag-header">
+              <label for="negative-tag-text">负向标签</label>
+              <button class="button button-secondary tag-copy" id="copy-negative" type="button" aria-label="复制负向标签">复制</button>
+            </div>
+            <textarea id="negative-tag-text" lang="en" dir="ltr" rows="2" readonly spellcheck="false"></textarea>
+          </div>
+        </section>
+        <details class="lookup" id="lookup" hidden>
+          <summary id="lookup-summary">查词依据</summary>
+          <p class="lookup-note" id="lookup-note"></p>
+          <ul class="lookup-list" id="lookup-list"></ul>
+        </details>
+        <p class="sr-only" id="copy-status" role="status" aria-live="polite"></p>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
